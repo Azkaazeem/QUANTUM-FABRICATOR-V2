@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Web Fabricator v2.0 | Azka Premium Edition</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: '#0afff3',   // Neon Cyan
+                        photon: '#bd17ff',  // Deep Purple
+                        darkspace: '#020617', // Darkest Blue/Gray
+                        matrix: '#0a0e1a',   // Dark Background
+                        heatwave: '#ff1744',  // Neon Red
+                    },
+                    boxShadow: {
+                        'neon-cyber': '0 0 10px rgba(10, 255, 243, 0.4), 0 0 40px rgba(10, 255, 243, 0.1)',
+                        'neon-photon': '0 0 10px rgba(189, 23, 255, 0.4), 0 0 40px rgba(189, 23, 255, 0.1)',
+                        'neon-heat': '0 0 20px rgba(255, 23, 68, 0.8)',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 10s linear infinite',
+                        'orbit-inner': 'spin 3s linear infinite reverse',
+                        'float': 'float 3s ease-in-out infinite',
+                        'ping-slow': 'ping 4s cubic-bezier(0, 0, 0.2, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    },
+                    fontFamily: {
+                        'proto': ['"Space Mono"', 'monospace'],
+                        'core': ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Mono:wght@400;700&display=swap');
+        
+        body { background-color: #020617; color: #e2e8f0; font-family: 'Inter', sans-serif; overflow-x: hidden;}
+        
+        .neon-text {
+            color: #0afff3;
+            text-shadow: 0 0 5px rgba(10, 255, 243, 0.8), 0 0 15px rgba(10, 255, 243, 0.2);
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(10, 14, 26, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(10, 255, 243, 0.15);
+        }
+
+        /* Custom styling for Bootstrap form elements to match theme */
+        .custom-form-element {
+            background-color: rgba(10, 14, 26, 0.8) !important;
+            border: 1px solid rgba(189, 23, 255, 0.2) !important;
+            color: #cbd5e1 !important;
+            transition: all 0.2s ease-in-out;
+        }
+        .custom-form-element:focus {
+            border-color: #bd17ff !important;
+            box-shadow: 0 0 10px rgba(189, 23, 255, 0.3) !important;
+        }
+
+        /* Custom styled range slider */
+        input[type=range].custom-range-slider {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range].custom-range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px; width: 18px;
+            border-radius: 50%; background: #0afff3;
+            box-shadow: 0 0 10px #0afff3;
+            cursor: pointer; margin-top: -6px;
+        }
+        input[type=range].custom-range-slider::-webkit-slider-runnable-track {
+            width: 100%; height: 6px;
+            background: rgba(10, 255, 243, 0.1);
+            border-radius: 3px;
+        }
+
+    </style>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-darkspace">
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // --- Molecular Web Fabricator - QUANTUM EDITION v2.0 ---
+        function MolecularFabricator() {
+            // -- Physical States --
+            const [atomType, setAtomType] = useState('Iron (Fe)');
+            const [quantumDensity, setQuantumDensity] = useState(60); 
+            const [coreTemperature, setCoreTemperature] = useState(30); 
+            const [magneticLock, setMagneticLock] = useState(false);
+
+            // -- Derived Logic for Dynamic Styling --
+            const isCriticalTemp = coreTemperature > 1538; // Melting point of Iron
+            const spinSpeedClass = coreTemperature > 2500 ? 'animate-spin' : coreTemperature > 1000 ? 'animate-spin-slow' : 'opacity-70';
+            const coreColor = isCriticalTemp ? 'border-heatwave shadow-neon-heat' : 'border-cyber shadow-neon-cyber';
+            const coreGlow = isCriticalTemp ? 'bg-heatwave/20' : 'bg-cyber/10';
+            const densityScale = 1 + (quantumDensity / 150); // Scale factor for visual representation
+
+            // Helper to get element symbol
+            const getSymbol = () => {
+                const match = atomType.match(/\(([^)]+)\)/);
+                return match ? match[1] : '?';
+            };
+
+            return (
+                <div className="container py-10 px-4">
+                    
+                    {/* --- Stunning Futuristic Header --- */}
+                    <div className="row mb-12 text-center relative">
+                        {/* Subtle animated background ping */}
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <div className="w-1/2 h-full bg-cyber/10 rounded-full blur-[100px] animate-ping-slow"></div>
+                        </div>
+                        <div className="col relative z-10">
+                            <h1 className="display-3 fw-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyber via-photon to-cyber animate-text">
+                                MOLECULAR FABRICATOR
+                            </h1>
+                            <p className="lead neon-text text-xl tracking-wider font-proto">Quantum Synthesis Interface v2.0</p>
+                            <div className="mt-3 flex justify-center gap-2 font-proto">
+                                <span className="badge bg-cyber text-darkspace px-3 py-1 text-xs">STATUS: SECURE MATRIX</span>
+                                <span className="badge bg-darkspace border border-photon/40 text-photon px-3 py-1 text-xs">AUTHORIZED USER: AZKA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="row g-5 align-items-center">
+                        
+                        {/* --- Glassmorphism Control Panel --- */}
+                        <div className="col-lg-5">
+                            <div className="glass-panel p-6 rounded-3xl shadow-xl border-photon/20 transition-all duration-300 hover:shadow-neon-photon hover:border-photon/50">
+                                <h3 className="h5 mb-5 text-photon fw-bold tracking-tight d-flex justify-content-between">
+                                    CONTROL MODULE
+                                    <span className="text-xs text-gray-500">ID: PROTO-X</span>
+                                </h3>
+                                
+                                {/* Input: Custom Styled Element Selector */}
+                                <div className="mb-4">
+                                    <label className="form-label text-sm text-gray-400">Target Element (Fe Matrix Base)</label>
+                                    <select 
+                                        className="form-select custom-form-element rounded-lg p-3"
+                                        value={atomType}
+                                        onChange={(e) => setAtomType(e.target.value)}
+                                    >
+                                        <option>Iron (Fe)</option>
+                                        <option>Graphene (C)</option>
+                                        <option>Titanium (Ti)</option>
+                                        <option>Unobtainium (Uo) - unstable</option>
+                                    </select>
+                                </div>
+
+                                {/* Input: Real-Time Slider for Density */}
+                                <div className="mb-4">
+                                    <label className="form-label text-sm text-gray-400 d-flex justify-content-between">
+                                        Quantum Density <span>{quantumDensity}%</span>
+                                    </label>
+                                    <input 
+                                        type="range" 
+                                        className="form-range custom-range-slider accent-cyber" 
+                                        min="0" max="100" value={quantumDensity}
+                                        onChange={(e) => setQuantumDensity(e.target.value)}
+                                    />
+                                </div>
+
+                                {/* Input: Number Input for Temperature */}
+                                <div className="mb-4">
+                                    <label className="form-label text-sm text-gray-400">Core Matrix Temperature (°C)</label>
+                                    <div className="input-group">
+                                        <input 
+                                            type="number" 
+                                            className="form-control custom-form-element rounded-s-lg p-3"
+                                            value={coreTemperature}
+                                            onChange={(e) => setCoreTemperature(e.target.value)}
+                                        />
+                                        <span className="input-group-text bg-black border-photon/20 text-photon rounded-e-lg">°C</span>
+                                    </div>
+                                    {isCriticalTemp && <div className="text-heatwave text-xs mt-2 animate-pulse font-bold">WARNING: CRITICAL TEMPERATURE - MOLTEN STATE REACHED</div>}
+                                </div>
+
+                                {/* Input: Switch Toggle with Neon Shading */}
+                                <div className="form-check form-switch mt-5 glass-panel p-3 rounded-xl border-cyber/10">
+                                    <input 
+                                        className="form-check-input accent-cyber h-6 w-12 custom-form-element" 
+                                        type="checkbox" 
+                                        checked={magneticLock}
+                                        onChange={(e) => setMagneticLock(e.target.checked)}
+                                    />
+                                    <label className={`form-check-input-label ms-3 ${magneticLock ? 'neon-text' : 'text-gray-500'}`} >Magnetic Suspension Lock (Levitate)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* --- Visualization Arena --- */}
+                        <div className="col-lg-7 flex items-center justify-center relative min-h-[500px]">
+                            {/* Deep Background Gradientphere */}
+                            <div className="absolute inset-0 flex items-center justify-center z-0 opacity-20">
+                                <div className="w-[80%] h-[80%] bg-gradient-to-br from-matrix via-darkspace to-photon rounded-full blur-[50px]"></div>
+                            </div>
+
+                            {/* Center Visual Component */}
+                            <div className={`relative transition-all duration-700 ease-in-out z-10 ${magneticLock ? 'animate-float' : ''}`}>
+                                
+                                {/* Orbital Ring (Density controlled color) */}
+                                <div className={`absolute -inset-10 border-2 border-photon/30 rounded-full ${spinSpeedClass} ${magneticLock ? '' : 'opacity-40'}`}></div>
+                                
+                                {/* The 'Physical' Atom - Multi-layered for glow depth */}
+                                <div className="flex justify-center items-center relative transition-transform duration-300" style={{ transform: `scale(${densityScale})` }}>
+                                    
+                                    {/* The Outer Matrix Core (Border + Shadow) */}
+                                    <div className={`rounded-full border-[10px] ${coreColor} flex items-center justify-center ${coreGlow} transition-all duration-500`}
+                                        style={{ width: '120px', height: '120px' }}
+                                    >
+                                        {/* Inner text symbol */}
+                                        <span className="font-proto font-bold text-4xl neon-text tracking-tighter" style={{ fontSize: '3rem' }}>
+                                            {getSymbol()}
+                                        </span>
+                                    </div>
+
+                                    {/* Subtle Particle orbits */}
+                                    <div className="absolute border border-cyber opacity-30 rounded-full w-[160px] h-[160px] animate-orbit-inner"></div>
+                                </div>
+                            </div>
+
+                            {/* Status Overlay (Bottom visualization panel) */}
+                            <div className="absolute bottom-0 left-0 right-0 glass-panel p-4 rounded-xl border-cyber/10 z-20 transition-all duration-300 hover:border-cyber/30">
+                                <div className="row text-start text-xs font-proto text-gray-300">
+                                    <div className="col-6 mb-1">Density Map: <span className="neon-text">{(quantumDensity * 1.5).toFixed(0)} Mol/UNIT³</span></div>
+                                    <div className="col-6 mb-1">Energy Flux: <span className="text-photon">{(coreTemperature * 0.1).toFixed(1)} GeV</span></div>
+                                    <div className="col-6 mb-1">Visual Scale: <span className="text-warning">w-[{120*densityScale.toFixed(2)}px]</span></div>
+                                    <div className="col-6 mb-1">Suspension State: <span className={magneticLock ? 'neon-text' : 'text-muted'}>{magneticLock ? 'LOCKED' : 'GROUNDED'}</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <footer className="mt-16 pt-5 border-t border-photon/10 text-center text-gray-600 pb-4">
+                        <p className="font-proto text-sm">Advanced Web Fabrication Platform || A Hypothetical Interface</p>
+                        <p className="text-xs">Formula Version: CS-v2.0_QuantumEdition | Designed exclusively for Azka</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        // --- Render the Application ---
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<MolecularFabricator />);
+    </script>
+</body>
+</html>
